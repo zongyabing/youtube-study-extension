@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 英文精读",
+  "version": "0.8.7",
+  "host_permissions": [
+    "https://dict.eudic.net/*"
+  ],
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "optional_host_permissions": [
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "description": "通过本机视频原声自动区分 A、B 发言，配色随说话人切换。支持按句块跟读、循环、听力标记和本地文稿。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "study.html",
+        "study.js",
+        "caption-corrections.js",
+        "dialogue.js",
+        "library.js",
+        "quick-dictionary.js",
+        "audio/eudic/*",
+        "chm-transcript.js",
+        "jobs-chunks.html",
+        "jobs-chunks.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "打开 / 关闭英文精读"
+  }
+}
